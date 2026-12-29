@@ -7,6 +7,16 @@
 </head>
 <body>
   <main id="app"></main>
+  <script>
+    window.addEventListener('error', (e) => {
+      const el = document.getElementById('app');
+      if (el) el.textContent = e.message || String(e.error || 'Error');
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      const el = document.getElementById('app');
+      if (el) el.textContent = e.reason?.message || String(e.reason || 'Error');
+    });
+  </script>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
