@@ -2,6 +2,9 @@ import { supabase as db } from './supabase.js';
 import './style.css';
 
 const app = document.getElementById('app');
+window.addEventListener('error', (e) => {
+  if (app) app.innerHTML = `<pre style="padding:16px;color:#b91c1c;white-space:pre-wrap">${e.message}</pre>`;
+});
 const QUICK = { upset: "I'm upset", talk: 'Can we talk?', made_up: 'We made up', miss_you: 'I miss you today' };
 const MOODS = ['😊', '🥰', '😌', '😴', '😔', '😤'];
 let me, selected = null, tab = 'today', run = 0;
